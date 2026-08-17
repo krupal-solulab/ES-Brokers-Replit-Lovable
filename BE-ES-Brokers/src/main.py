@@ -58,6 +58,8 @@ async def data_mode_middleware(request, call_next):
         if token is not None:
             from core.data_mode import _current_data_mode
 
+import utils.transport
+import utils.session
             _current_data_mode.reset(token)
 
 # Dev-only: the Lovable-managed frontends' sandbox dev servers are pinned to
